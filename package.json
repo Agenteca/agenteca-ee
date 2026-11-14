@@ -1,0 +1,31 @@
+{
+  "name": "@agenteca/ee",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agenteca Enterprise : squelette des fonctions premium (SSO, SCIM, rôles personnalisés, droits par équipe, audit, validation avant publication, politiques).",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "LICENSE.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src test",
+    "format": "prettier --write .",
+    "test": "npm run build && vitest run"
+  },
+  "peerDependencies": { "@agenteca/server": "^0.1.0" },
+  "devDependencies": {
+    "@agenteca/server": "^0.1.0",
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}
