@@ -4,7 +4,7 @@ Fonctions premium d'Agenteca : SSO (OIDC, SAML), approvisionnement SCIM, rôles 
 
 > **Ce dépôt est un squelette.** Il définit les interfaces et se branche sur le serveur, mais **aucune fonction premium n'est implémentée**. L'installer ne change aucune décision d'accès.
 
-Licence : propriétaire, **texte provisoire non validé** — voir [LICENSE.md](LICENSE.md). Ce dépôt n'est pas un logiciel libre.
+Licence : propriétaire — voir [LICENSE.md](LICENSE.md) (version 1.0, rédigée sans relecture par un juriste). Ce dépôt n'est pas un logiciel libre : le code se lit et s'essaie librement, l'usage en production demande un abonnement.
 
 ## Comment il se branche
 
@@ -30,7 +30,7 @@ Règle suivie partout : une fonction non implémentée **échoue visiblement ou 
 - Implémenter chaque fonction, à commencer par l'évaluation des `RoleBinding`.
 - Vérification de licence (aucune pour l'instant).
 - Stockage : tables pour les rôles, équipes, attributions, demandes de validation et journal d'audit.
-- Faire valider le texte de licence.
+- Faire relire le texte de licence par un juriste avant la première vente.
 
 ## Développement
 
