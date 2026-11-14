@@ -65,4 +65,4 @@ La présente licence est régie par le droit français. À défaut d'accord amia
 
 ## 12. Contact
 
-> À compléter avant publication : adresse de contact du projet.
+Pour un Abonnement ou toute question : <agenteca@proton.me>.
