@@ -1,35 +1,35 @@
 import type { AuthProvider, User } from '@agenteca/server/extensions';
 
-/** Fournisseur d'identité OpenID Connect. */
+/** OpenID Connect identity provider. */
 export interface OidcConfig {
   issuer: string;
   clientId: string;
-  /** Nom de la variable d'environnement qui porte le secret : jamais le secret lui-même. */
+  /** Name of the environment variable that carries the secret: never the secret itself. */
   clientSecretEnv: string;
   redirectUri: string;
   scopes: string[];
-  /** Revendication (claim) qui porte l'adresse de l'utilisateur. */
+  /** Claim that carries the user's address. */
   emailClaim: string;
-  /** Revendication qui porte les groupes, pour la correspondance groupes → rôles. */
+  /** Claim that carries the groups, for the groups → roles mapping. */
   groupsClaim?: string;
 }
 
-/** Fournisseur d'identité SAML 2.0. */
+/** SAML 2.0 identity provider. */
 export interface SamlConfig {
   entityId: string;
   ssoUrl: string;
-  /** Certificat de signature du fournisseur d'identité, au format PEM. */
+  /** Signing certificate of the identity provider, in PEM format. */
   idpCertificatePem: string;
   assertionConsumerServiceUrl: string;
   emailAttribute: string;
   groupsAttribute?: string;
 }
 
-/** Correspondance entre un groupe de l'annuaire et un rôle Agenteca. */
+/** Mapping between a directory group and an Agenteca role. */
 export interface GroupMapping {
   group: string;
   role: string;
-  /** Catalogue concerné ; absent : rôle global. */
+  /** Catalog concerned; absent: global role. */
   catalog?: string;
 }
 
@@ -37,15 +37,15 @@ export interface SsoConfig {
   oidc?: OidcConfig;
   saml?: SamlConfig;
   groupMappings: GroupMapping[];
-  /** Désactive la connexion par mot de passe local une fois le SSO en place. */
+  /** Disables local password sign-in once SSO is in place. */
   disableLocalLogin: boolean;
 }
 
 /**
- * Authentification unique. NON IMPLÉMENTÉ : cette classe ne valide aucun jeton
- * et ne reconnaît aucun utilisateur. Elle rend toujours la main au fournisseur
- * suivant (`undefined`), de sorte que l'authentification locale du serveur
- * continue de s'appliquer telle quelle.
+ * Single sign-on. NOT IMPLEMENTED: this class validates no token
+ * and recognises no user. It always hands over to the next
+ * provider (`undefined`), so that the server's local authentication
+ * keeps applying unchanged.
  */
 export class SsoAuthProvider implements AuthProvider {
   readonly name = 'sso';

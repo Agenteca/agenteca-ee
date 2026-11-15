@@ -29,7 +29,7 @@ const request = (scanBlocked: boolean) => ({
 });
 
 describe('squelette premium', () => {
-  it('se charge par le point d’extension du serveur sans changer aucune décision d’accès', async () => {
+  it("loads through the server's extension point without changing any access decision", async () => {
     const ext = await loadExtensions(MODULE);
     expect(ext.edition).toBe('enterprise-skeleton');
     expect(ext.accessPolicy).toBe(defaultAccessPolicy);
@@ -45,8 +45,8 @@ describe('squelette premium', () => {
     expect(register(defaultExtensions())).toEqual({ edition: 'enterprise-skeleton' });
   });
 
-  it('laisse le serveur fonctionner sans le module', () => {
-    // Dans un vrai processus Node (l'import d'un module absent n'a pas le même code d'erreur sous vitest).
+  it('lets the server work without the module', () => {
+    // In a real Node process (importing a missing module does not give the same error code under vitest).
     const script =
       "import('@agenteca/server').then((m) => m.loadExtensions('@agenteca/module-absent')).then((e) => console.log(e.edition))";
     expect(
@@ -57,27 +57,27 @@ describe('squelette premium', () => {
     ).toBe('community');
   });
 
-  it('SSO non implémenté : rend la main, n’authentifie personne', async () => {
+  it('SSO not implemented: hands over, authenticates nobody', async () => {
     const sso = new SsoAuthProvider({ groupMappings: [], disableLocalLogin: false });
     expect(
       await sso.authenticate(new Request('http://x', { headers: { authorization: 'Bearer nimporte-quoi' } })),
     ).toBeUndefined();
   });
 
-  it('droits fins non implémentés : strictement la politique de base', () => {
+  it('fine-grained rights not implemented: strictly the base policy', () => {
     const policy = new FineGrainedAccessPolicy(defaultAccessPolicy, {
       roles: [{ name: 'tout', actions: ['package.delete'] }],
       teams: [],
       bindings: [{ subject: { kind: 'user', email: 'e' }, role: 'tout', scope: { kind: 'global' } }],
     });
     const reader = { id: 1, email: 'e', role: 'reader' as const };
-    // Une attribution déclarée mais non évaluée n'accorde rien.
+    // A declared but unevaluated binding grants nothing.
     expect(policy.can(reader, 'package.delete', catalog)).toBe(false);
     expect(policy.can(reader, 'package.read', catalog)).toBe(true);
     expect(policy.can(null, 'package.publish', catalog)).toBe(false);
   });
 
-  it('SCIM non implémenté : répond 501 au lieu de faire semblant', async () => {
+  it('SCIM not implemented: answers 501 instead of pretending', async () => {
     const ext = { ...defaultExtensions(), provisioning: [new ScimProvisioning()] };
     const app = createApp({ db: openDb(':memory:'), extensions: ext });
     const res = await app.request('/scim/v2/Users');
@@ -87,7 +87,7 @@ describe('squelette premium', () => {
     ]);
   });
 
-  it('validation avant publication : rejette un scan bloquant, met le reste en attente', async () => {
+  it('validation before publication: rejects a blocking scan, holds the rest', async () => {
     const flow = new ApprovalWorkflow([
       { requiredApprovals: 1, approverRoles: ['admin'], rejectOnBlockedScan: true },
     ]);
@@ -101,7 +101,7 @@ describe('squelette premium', () => {
     ).toEqual({ decision: 'publish' });
   });
 
-  it('journal d’audit : sans magasin, rien n’est perdu', async () => {
+  it('audit log: without a store, nothing is lost', async () => {
     const seen: string[] = [];
     const stored: string[] = [];
     const event = { at: '2026-11-14T00:00:00Z', actor: 'a', action: 'x', outcome: 'success' as const };

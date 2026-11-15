@@ -1,6 +1,6 @@
 import type { ProvisioningSource } from '@agenteca/server/extensions';
 
-/** Sous-ensemble des ressources SCIM 2.0 (RFC 7643) utiles à Agenteca. */
+/** Subset of the SCIM 2.0 resources (RFC 7643) useful to Agenteca. */
 export interface ScimUser {
   id: string;
   userName: string;
@@ -16,20 +16,20 @@ export interface ScimGroup {
 }
 
 export interface ScimConfig {
-  /** Nom de la variable d'environnement qui porte le jeton du fournisseur d'identité. */
+  /** Name of the environment variable that carries the identity provider's token. */
   bearerTokenEnv: string;
   basePath: string;
 }
 
-/** Application minimale attendue pour monter des routes (compatible avec Hono). */
+/** Minimal application expected to mount routes (compatible with Hono). */
 interface Mountable {
   all(path: string, handler: (c: { json(body: unknown, status: number): Response }) => Response): unknown;
 }
 
 /**
- * Approvisionnement SCIM 2.0 (RFC 7644). NON IMPLÉMENTÉ : les routes existent
- * et répondent 501, pour qu'un annuaire mal configuré échoue visiblement au
- * lieu de croire que ses comptes sont synchronisés.
+ * SCIM 2.0 provisioning (RFC 7644). NOT IMPLEMENTED: the routes exist
+ * and answer 501, so that a misconfigured directory fails visibly instead
+ * of believing its accounts are synchronised.
  */
 export class ScimProvisioning implements ProvisioningSource {
   readonly name = 'scim';

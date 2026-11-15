@@ -2,15 +2,15 @@ import type { PublishGate, PublishRequest } from '@agenteca/server/extensions';
 
 export type ApprovalState = 'pending' | 'approved' | 'rejected';
 
-/** Règle de validation : qui doit approuver quoi. */
+/** Validation rule: who must approve what. */
 export interface ApprovalRule {
-  /** Catalogue concerné ; absent : tous. */
+  /** Catalog concerned; absent: all of them. */
   catalog?: string;
   /** Nombre d'approbations requises. */
   requiredApprovals: number;
-  /** Rôles autorisés à approuver. */
+  /** Roles allowed to approve. */
   approverRoles: string[];
-  /** Une version dont le scan est bloquant ne peut pas être approuvée. */
+  /** A version whose scan is blocking cannot be approved. */
   rejectOnBlockedScan: boolean;
 }
 
@@ -25,7 +25,7 @@ export interface ApprovalRequest {
   reason?: string;
 }
 
-/** Magasin des demandes de validation en cours. */
+/** Store of the pending validation requests. */
 export interface ApprovalStore {
   create(request: Omit<ApprovalRequest, 'id' | 'state' | 'approvals'>): Promise<ApprovalRequest>;
   approve(id: string, by: string): Promise<ApprovalRequest>;
@@ -34,10 +34,10 @@ export interface ApprovalStore {
 }
 
 /**
- * Circuit de validation avant publication. Seule la règle sans état est
- * appliquée ici : un paquet au scan bloquant est rejeté si la règle le demande,
- * tout le reste est mis en attente. Le suivi des approbations (ApprovalStore)
- * n'est pas implémenté : un paquet « en attente » le reste.
+ * Validation workflow before publication. Only the stateless rule is
+ * applied here: a package with a blocking scan is rejected if the rule asks for it,
+ * everything else is held. Tracking of approvals (ApprovalStore)
+ * is not implemented: a "held" package stays held.
  */
 export class ApprovalWorkflow implements PublishGate {
   constructor(readonly rules: ApprovalRule[]) {}

@@ -8,17 +8,17 @@ export interface AuditQuery {
   limit?: number;
 }
 
-/** Stockage durable et interrogeable du journal d'audit. */
+/** Durable, queryable storage of the audit log. */
 export interface AuditLogStore {
   append(event: AuditEvent): Promise<void>;
   query(query: AuditQuery): Promise<AuditEvent[]>;
-  /** Exporte vers un système tiers (SIEM), au format JSON Lines. */
+  /** Exports to a third-party system (SIEM), in JSON Lines format. */
   export(query: AuditQuery): AsyncIterable<string>;
 }
 
 /**
- * Journal d'audit persistant. Sans magasin fourni, il délègue au journal de
- * base du serveur (sortie standard) : aucun événement n'est perdu.
+ * Persistent audit log. Without a store, it delegates to the
+ * server's base log (standard output): no event is lost.
  */
 export class PersistentAuditSink implements AuditSink {
   constructor(

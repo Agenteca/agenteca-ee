@@ -1,22 +1,22 @@
 import type { AccessPolicy, Action, CatalogRef, Role, User } from '@agenteca/server/extensions';
 
-/** Rôle personnalisé : un nom et la liste des actions qu'il autorise. */
+/** Custom role: a name and the list of actions it allows. */
 export interface CustomRole {
   name: string;
   description?: string;
   actions: Action[];
 }
 
-/** Sujet d'un droit : un utilisateur ou une équipe. */
+/** Subject of a right: a user or a team. */
 export type Subject = { kind: 'user'; email: string } | { kind: 'team'; name: string };
 
-/** Portée d'un droit : tout, un catalogue, ou un dossier de paquets dans un catalogue. */
+/** Scope of a right: everything, a catalog, or a folder of packages in a catalog. */
 export type Scope =
   | { kind: 'global' }
   | { kind: 'catalog'; slug: string }
   | { kind: 'folder'; catalog: string; pathPrefix: string };
 
-/** Attribution d'un rôle à un sujet sur une portée. */
+/** Binding of a role to a subject on a scope. */
 export interface RoleBinding {
   subject: Subject;
   role: string;
@@ -35,10 +35,10 @@ export interface AccessModel {
 }
 
 /**
- * Droits fins par équipe et par dossier. NON IMPLÉMENTÉ : cette politique
- * délègue intégralement à la politique de base du serveur. Tant que
- * l'évaluation des `RoleBinding` n'est pas écrite, elle n'accorde rien de plus
- * et ne retire rien : elle ne doit pas être présentée comme un contrôle d'accès.
+ * Fine-grained rights per team and per folder. NOT IMPLEMENTED: this policy
+ * delegates entirely to the base policy of the server. As long as the
+ * evaluation of `RoleBinding`s is not written, it grants nothing more
+ * and removes nothing: it must not be presented as an access control.
  */
 export class FineGrainedAccessPolicy implements AccessPolicy {
   constructor(
