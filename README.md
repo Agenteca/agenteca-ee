@@ -1,41 +1,41 @@
-# agenteca-ee — Agenteca Enterprise (squelette)
+# agenteca-ee — Agenteca Enterprise (skeleton)
 
-Fonctions premium d'Agenteca : SSO (OIDC, SAML), approvisionnement SCIM, rôles personnalisés, droits par équipe et par dossier, journal d'audit, validation avant publication, politiques d'organisation.
+Premium features of Agenteca: SSO (OIDC, SAML), SCIM provisioning, custom roles, per-team and per-folder rights, audit log, validation before publication, organisation policies.
 
-> **Ce dépôt est un squelette.** Il définit les interfaces et se branche sur le serveur, mais **aucune fonction premium n'est implémentée**. L'installer ne change aucune décision d'accès.
+> **This repository is a skeleton.** It defines the interfaces and plugs into the server, but **no premium feature is implemented**. Installing it changes no access decision.
 
-Licence : propriétaire — voir [LICENSE.md](LICENSE.md) (version 1.0, rédigée sans relecture par un juriste). Ce dépôt n'est pas un logiciel libre : le code se lit et s'essaie librement, l'usage en production demande un abonnement.
+License: proprietary — see [LICENSE.md](LICENSE.md) (French, binding) and its [English translation](LICENSE.en.md) (version 1.0, written without review by a lawyer). This repository is not free software: the code can be read and tried freely, production use requires a subscription.
 
-## Comment il se branche
+## How it plugs in
 
-`agenteca-server` expose cinq points d'extension et tente, au démarrage, de charger `@agenteca/ee`. S'il est installé, sa fonction `register()` est appelée. S'il est absent, le serveur fonctionne normalement avec ses implémentations par défaut (comptes locaux, trois rôles).
+`agenteca-server` exposes five extension points and, at start-up, tries to load `@agenteca/ee`. If it is installed, its `register()` function is called. If it is absent, the server works normally with its default implementations (local accounts, three roles).
 
-Aujourd'hui, `register()` renvoie seulement le nom de l'édition (`enterprise-skeleton`) : il ne remplace ni l'authentification, ni la politique d'accès, ni le circuit de publication.
+Today, `register()` only returns the name of the edition (`enterprise-skeleton`): it replaces neither authentication, nor the access policy, nor the publication workflow.
 
-## État de chaque fonction
+## Status of each feature
 
-| Fonction | Fichier | Standard | État |
+| Feature | File | Standard | Status |
 |---|---|---|---|
-| SSO | `src/sso.ts` | OIDC, SAML 2.0 | Types de configuration. `SsoAuthProvider` n'authentifie personne et rend la main à l'authentification locale. |
-| Approvisionnement | `src/scim.ts` | SCIM 2.0 (RFC 7643, 7644) | Types. Les routes `/scim/v2/*` répondent 501. |
-| Rôles personnalisés, droits par équipe et dossier | `src/access.ts` | — | Modèle (`CustomRole`, `Team`, `RoleBinding`). `FineGrainedAccessPolicy` délègue entièrement à la politique de base : une attribution déclarée n'accorde rien. |
-| Journal d'audit | `src/audit.ts` | — | Interface `AuditLogStore`. Sans magasin, les événements vont au journal de base : rien n'est perdu. |
-| Validation avant publication | `src/approval.ts` | — | Règle sans état appliquée (rejet d'un scan bloquant, mise en attente). Le suivi des approbations n'existe pas : un paquet en attente le reste. |
-| Politiques d'organisation | `src/policy.ts` | `apm-policy.yml` (OpenAPM §6) | Types et interface `PolicyEngine`. Ni chargement, ni héritage, ni application. |
+| SSO | `src/sso.ts` | OIDC, SAML 2.0 | Configuration types. `SsoAuthProvider` authenticates nobody and hands over to local authentication. |
+| Provisioning | `src/scim.ts` | SCIM 2.0 (RFC 7643, 7644) | Types. The `/scim/v2/*` routes answer 501. |
+| Custom roles, per-team and per-folder rights | `src/access.ts` | — | Model (`CustomRole`, `Team`, `RoleBinding`). `FineGrainedAccessPolicy` delegates entirely to the base policy: a declared binding grants nothing. |
+| Audit log | `src/audit.ts` | — | `AuditLogStore` interface. Without a store, events go to the base log: nothing is lost. |
+| Validation before publication | `src/approval.ts` | — | Stateless rule applied (rejection on a blocking scan, holding). Tracking of approvals does not exist: a held package stays held. |
+| Organisation policies | `src/policy.ts` | `apm-policy.yml` (OpenAPM §6) | Types and `PolicyEngine` interface. No loading, inheritance or enforcement. |
 
-Règle suivie partout : une fonction non implémentée **échoue visiblement ou ne fait rien**, elle ne prétend jamais protéger.
+Rule followed everywhere: a feature that is not implemented **fails visibly or does nothing**; it never pretends to protect.
 
-## Reste à faire avant un premier usage
+## Left to do before a first use
 
-- Implémenter chaque fonction, à commencer par l'évaluation des `RoleBinding`.
-- Vérification de licence (aucune pour l'instant).
-- Stockage : tables pour les rôles, équipes, attributions, demandes de validation et journal d'audit.
-- Faire relire le texte de licence par un juriste avant la première vente.
+- Implement each feature, starting with the evaluation of `RoleBinding`s.
+- License check (none for now).
+- Storage: tables for roles, teams, bindings, validation requests and the audit log.
+- Have the license text reviewed by a lawyer before the first sale.
 
-## Développement
+## Development
 
 ```bash
 npm test
 ```
 
-Les tests chargent le module par le point d'extension réel du serveur.
+The tests load the module through the server's real extension point.

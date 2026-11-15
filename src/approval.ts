@@ -52,7 +52,7 @@ export class ApprovalWorkflow implements PublishGate {
     const rule = this.ruleFor(request.catalog.slug);
     if (!rule) return { decision: 'publish' };
     if (rule.rejectOnBlockedScan && request.scanBlocked) {
-      return { decision: 'reject', reason: 'le scan de sécurité a relevé un problème critique' };
+      return { decision: 'reject', reason: 'the security scan found a critical problem' };
     }
     return rule.requiredApprovals > 0 ? { decision: 'pending' } : { decision: 'publish' };
   }

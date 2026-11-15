@@ -2,7 +2,7 @@
   "name": "@agenteca/ee",
   "version": "0.1.0",
   "private": true,
-  "description": "Agenteca Enterprise : squelette des fonctions premium (SSO, SCIM, rôles personnalisés, droits par équipe, audit, validation avant publication, politiques).",
+  "description": "Agenteca Enterprise: skeleton of the premium features (SSO, SCIM, custom roles, per-team rights, audit, validation before publication, policies).",
   "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",
   "engines": { "node": ">=22" },

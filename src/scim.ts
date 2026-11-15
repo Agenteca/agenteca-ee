@@ -44,7 +44,7 @@ export class ScimProvisioning implements ProvisioningSource {
         {
           schemas: ['urn:ietf:params:scim:api:messages:2.0:Error'],
           status: '501',
-          detail: 'SCIM n’est pas encore implémenté dans cette version.',
+          detail: 'SCIM is not implemented yet in this version.',
         },
         501,
       ),

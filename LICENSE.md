@@ -4,6 +4,8 @@ Version 1.0 — 14 novembre 2026
 
 Copyright © 2026 Cédric Vibey. Tous droits réservés.
 
+> English translation, for information only: [LICENSE.en.md](LICENSE.en.md). Seule la présente version française fait foi.
+
 > Ce texte a été rédigé sans relecture par un juriste. Il s'inspire des licences « entreprise » en usage dans les projets open core (lecture libre du code, usage en production sous abonnement).
 
 ## 1. Définitions
