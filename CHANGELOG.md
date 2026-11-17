@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `@agenteca/server` 0.2 (new actions `package.submit` and `report.review`, handled by the base policy).
+
 ## [0.1.0] - 2026-11-14
 
 ### Added
