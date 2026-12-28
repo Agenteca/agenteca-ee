@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+### Changed
+
+- A computer is connected to the site with one command, or from the Agenteca app, VS Code or a JetBrains IDE with no terminal. The authority of the company is taken from the certificate store of the computer.
+
 ## [1.0.0-rc.1] - 2026-12-28
 
 First version to install, for a trial.
