@@ -4,7 +4,14 @@ Installs the whole Agenteca site on a machine of a company, with Docker. Its peo
 
 It is free, and free software, like the rest of Agenteca: no subscription, no license key, nothing kept for customers.
 
-> **No version has been released yet.** This installation needs the server and the site in a version that knows how to serve one company, which is not in their public repositories yet. What is here can be read; it cannot be installed from the public code today.
+> **No version has been released yet.** Until then, make the archive yourself, on a Linux machine with Docker and access to the Internet:
+
+```bash
+for name in core server web ee; do git clone https://github.com/Agenteca/agenteca-$name; done
+./agenteca-ee/tools/pack.sh 1.0.0-rc.1
+```
+
+The archive is then in `agenteca-ee/dist/`, about 220 MB. Unpack it on the machine of your company and follow [`install/README.md`](install/README.md).
 
 ## What is here
 
