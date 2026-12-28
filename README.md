@@ -1,48 +1,30 @@
-# agenteca-ee — Agenteca on the machines of a company
+# agenteca-ee: Agenteca on a machine of your company
 
-Installs the whole Agenteca site on a machine of a company, with Docker: its people sign in with their work account (OpenID Connect), its directory says who comes in and who is in which group, and its administrators link the repositories of its own git. The code of the site and of the server is the one of [agenteca-web](https://github.com/Agenteca/agenteca-web) and [agenteca-server](https://github.com/Agenteca/agenteca-server); this repository holds what installs it.
+Installs the whole Agenteca site on a machine of a company, with Docker. Its people sign in with their work account, its directory says who comes in and who is in which group, and its administrators link the repositories of its own git and choose who sees what.
 
-- [`install/`](install/README.md): what a company receives, with its guides.
-- `tools/pack.sh <version>`: makes the archive to give them, with the images inside, from the sources side by side. The machine then needs no access to the Internet.
+It is free, and free software, like the rest of Agenteca: no subscription, no license key, nothing kept for customers.
 
-## The rest of this repository: a skeleton
+> **No version has been released yet.** This installation needs the server and the site in a version that knows how to serve one company, which is not in their public repositories yet. What is here can be read; it cannot be installed from the public code today.
 
-Premium features of Agenteca: SSO (OIDC, SAML), SCIM provisioning, custom roles, per-team and per-folder rights, audit log, validation before publication, organisation policies.
+## What is here
 
-> **This repository is a skeleton.** It defines the interfaces and plugs into the server, but **no premium feature is implemented**. Installing it changes no access decision.
+- [`install/`](install/README.md): what a company receives. The settings, the start, the backup, the restoration, the update, and the guides for its [directory](install/docs/directory.md), its [git](install/docs/git.md) and the [computers](install/docs/computers.md) of its people.
+- `tools/pack.sh <version>`: makes the archive to give them, with the images inside, from the sources of [agenteca-core](https://github.com/Agenteca/agenteca-core), [agenteca-server](https://github.com/Agenteca/agenteca-server) and [agenteca-web](https://github.com/Agenteca/agenteca-web) side by side. The machine of the company then needs no access to the Internet.
 
-License: proprietary — see [LICENSE.md](LICENSE.md) (French, binding) and its [English translation](LICENSE.en.md) (version 1.0, written without review by a lawyer). This repository is not free software: the code can be read and tried freely, production use requires a subscription.
+The code of the site and of the server is in their own repositories: this one only installs them.
 
-## How it plugs in
+## What has been tried
 
-`agenteca-server` exposes five extension points and, at start-up, tries to load `@agenteca/ee`. If it is installed, its `register()` function is called. If it is absent, the server works normally with its default implementations (local accounts, three roles).
+From the archive, on one Linux machine: installation, sign-in through a standard OpenID Connect server, teams that follow the groups of the directory, who sees what, removal of a person, `ahub` and the desktop app, backup, restoration on a new machine, update.
 
-Today, `register()` only returns the name of the edition (`enterprise-skeleton`): it replaces neither authentication, nor the access policy, nor the publication workflow.
+Not tried yet: a real Microsoft Entra ID, Okta, Keycloak or Google Workspace, a real company GitLab or Bitbucket, a certificate from Let's Encrypt, a machine that is not x86-64. If you try one of them, [tell us how it went](https://github.com/Agenteca/agenteca-ee/issues).
 
-## Status of each feature
-
-| Feature                                      | File              | Standard                      | Status                                                                                                                                           |
-| -------------------------------------------- | ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SSO                                          | `src/sso.ts`      | OIDC, SAML 2.0                | Configuration types. `SsoAuthProvider` authenticates nobody and hands over to local authentication.                                              |
-| Provisioning                                 | `src/scim.ts`     | SCIM 2.0 (RFC 7643, 7644)     | Types. The `/scim/v2/*` routes answer 501.                                                                                                       |
-| Custom roles, per-team and per-folder rights | `src/access.ts`   | —                             | Model (`CustomRole`, `Team`, `RoleBinding`). `FineGrainedAccessPolicy` delegates entirely to the base policy: a declared binding grants nothing. |
-| Audit log                                    | `src/audit.ts`    | —                             | `AuditLogStore` interface. Without a store, events go to the base log: nothing is lost.                                                          |
-| Validation before publication                | `src/approval.ts` | —                             | Stateless rule applied (rejection on a blocking scan, holding). Tracking of approvals does not exist: a held package stays held.                 |
-| Organisation policies                        | `src/policy.ts`   | `apm-policy.yml` (OpenAPM §6) | Types and `PolicyEngine` interface. No loading, inheritance or enforcement.                                                                      |
-
-Rule followed everywhere: a feature that is not implemented **fails visibly or does nothing**; it never pretends to protect.
-
-## Left to do before a first use
-
-- Implement each feature, starting with the evaluation of `RoleBinding`s.
-- License check (none for now).
-- Storage: tables for roles, teams, bindings, validation requests and the audit log.
-- Have the license text reviewed by a lawyer before the first sale.
-
-## Development
+## Checks
 
 ```bash
-npm test
+shellcheck -x -P SCRIPTDIR install/*.sh tools/*.sh
 ```
 
-The tests load the module through the server's real extension point.
+## License
+
+[AGPL-3.0](LICENSE), like the server and the site.

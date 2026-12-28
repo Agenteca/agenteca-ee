@@ -6,38 +6,25 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          repository: ${{ github.repository_owner }}/agenteca-core
-          path: agenteca-core
-      - uses: actions/checkout@v4
-        with:
-          repository: ${{ github.repository_owner }}/agenteca-server
-          path: agenteca-server
-      - uses: actions/checkout@v4
-        with:
-          path: agenteca-ee
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      # The Agenteca repositories are linked through an npm workspace, as in development.
-      - name: Workspace
+      - name: Scripts
+        run: shellcheck -x -P SCRIPTDIR install/*.sh tools/*.sh
+      - name: Settings of Docker
+        working-directory: install
         run: |
-          echo '{"private": true, "workspaces": ["agenteca-core", "agenteca-server", "agenteca-ee"]}' > package.json
-          npm install --no-audit --no-fund
-      - name: Build agenteca-core
-        run: npm run build -w agenteca-core
-      - name: Build agenteca-server
-        run: npm run build -w agenteca-server
-      - name: Lint
-        run: npm run lint
-        working-directory: agenteca-ee
-      - name: Tests (builds the module)
-        run: npm test
-        working-directory: agenteca-ee
-      - name: Types
-        run: npm run typecheck
-        working-directory: agenteca-ee
+          sed -E "s/^(AGENTECA_[A-Z_]+)=(''|)\$/\1='check'/" .env.example > .env
+          AGENTECA_VERSION=0.0.0 docker compose config --quiet
+      - name: Settings of Caddy, for each kind of certificate
+        working-directory: install
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=check -keyout certificates/site.key -out certificates/site.crt
+          chmod 644 certificates/site.key
+          for kind in company public trial; do
+            echo "$kind"
+            docker run --rm -e AGENTECA_ADDRESS=https://agenteca.example.com -e AGENTECA_CERTIFICATE="$kind" -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" -v "$PWD/certificates:/certificates:ro" caddy:2 caddy validate --config /etc/caddy/Caddyfile
+          done
+      - name: Format
+        run: npx --yes prettier@3 --check .

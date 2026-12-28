@@ -11,7 +11,11 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ### Changed
 
-- Requires `@agenteca/server` 0.2 (new actions `package.submit` and `report.review`, handled by the base policy).
+- The license is now the AGPL-3.0, like the server and the site. No use requires a subscription any more.
+
+### Removed
+
+- The skeleton of the premium features, which did nothing. The private spaces and their teams are in the free server.
 
 ## [0.1.0] - 2026-11-14
 

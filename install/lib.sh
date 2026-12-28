@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 # Shared by the scripts of this folder.
 set -eu
 from="$PWD"
@@ -35,7 +36,10 @@ load_images() {
   done
 }
 
-version_of_folder() { [ -s VERSION ] && cat VERSION || stop "The file VERSION is missing: take the whole folder again."; }
+version_of_folder() {
+  [ -s VERSION ] || stop "The file VERSION is missing: take the whole folder again."
+  cat VERSION
+}
 
 # Waits until every container answers, or says which one does not.
 wait_started() {

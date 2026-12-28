@@ -28,7 +28,7 @@ body:
     id: env
     attributes:
       label: Environment
-      description: Operating system, Node or IDE version, target tool (Claude Code, Codex, Copilot, Cursor), language of the messages.
+      description: Linux distribution, version of Docker, your directory (Entra ID, Okta, Keycloak, Google...) and your git. Leave out the name and the addresses of your company.
   - type: textarea
     id: logs
     attributes:
