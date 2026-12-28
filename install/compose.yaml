@@ -1,0 +1,107 @@
+# Agenteca on a server of the company: Caddy (HTTPS) in front of the API server and the web site.
+# Nothing to change here: the settings are in `.env` (see .env.example), and ./install.sh starts it all.
+name: agenteca
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '5'
+
+# Each container keeps only the rights it needs, and cannot take the memory of the others.
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    logging: *logging
+    security_opt: ['no-new-privileges:${AGENTECA_NO_NEW_PRIVILEGES:-true}']
+    cap_drop: [ALL]
+    # The second one reads your private key, whoever its file belongs to.
+    cap_add: [NET_BIND_SERVICE, DAC_OVERRIDE]
+    mem_limit: 512m
+    pids_limit: 256
+    ports:
+      - '${AGENTECA_HTTP_PORT:-80}:80'
+      - '${AGENTECA_HTTPS_PORT:-443}:${AGENTECA_HTTPS_PORT:-443}'
+    environment:
+      AGENTECA_ADDRESS: ${AGENTECA_ADDRESS:?set AGENTECA_ADDRESS in .env}
+      AGENTECA_CERTIFICATE: ${AGENTECA_CERTIFICATE:-company}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certificates:/certificates:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      server:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+
+  server:
+    image: agenteca-server:${AGENTECA_VERSION:?set AGENTECA_VERSION in .env}
+    restart: unless-stopped
+    # Clears away the git processes stopped halfway: the server alone would let them pile up.
+    init: true
+    logging: *logging
+    security_opt: ['no-new-privileges:${AGENTECA_NO_NEW_PRIVILEGES:-true}']
+    cap_drop: [ALL]
+    mem_limit: 2g
+    pids_limit: 512
+    entrypoint: ['/bin/sh', '/start-server.sh']
+    command: ['node', 'agenteca-server/dist/main.js']
+    environment:
+      AGENTECA_PUBLIC_URL: ${AGENTECA_ADDRESS}
+      AGENTECA_WEB_URL: ${AGENTECA_ADDRESS}
+      # Caddy is the only proxy in front: the caller address is the last X-Forwarded-For entry.
+      AGENTECA_TRUST_PROXY: '1'
+      # A whole office often shares one address: no limit for each address by default.
+      AGENTECA_RATE_PER_MINUTE: ${AGENTECA_RATE_PER_MINUTE:-0}
+      AGENTECA_REFRESH_HOURS: ${AGENTECA_REFRESH_HOURS:-6}
+      # The git of the company is on its own network.
+      AGENTECA_SPACES_PRIVATE_NETWORK: '1'
+      AGENTECA_COMPANY: ${AGENTECA_COMPANY:?set AGENTECA_COMPANY in .env}
+      AGENTECA_OIDC_ISSUER: ${AGENTECA_OIDC_ISSUER:?set AGENTECA_OIDC_ISSUER in .env}
+      AGENTECA_OIDC_CLIENT_ID: ${AGENTECA_OIDC_CLIENT_ID:?set AGENTECA_OIDC_CLIENT_ID in .env}
+      AGENTECA_OIDC_CLIENT_SECRET: ${AGENTECA_OIDC_CLIENT_SECRET:?set AGENTECA_OIDC_CLIENT_SECRET in .env}
+      AGENTECA_OIDC_ADMIN_GROUP: ${AGENTECA_OIDC_ADMIN_GROUP:-}
+      AGENTECA_OIDC_ADMINS: ${AGENTECA_OIDC_ADMINS:-}
+      AGENTECA_OIDC_GROUPS_CLAIM: ${AGENTECA_OIDC_GROUPS_CLAIM:-}
+      AGENTECA_OIDC_SCOPES: ${AGENTECA_OIDC_SCOPES:-}
+      AGENTECA_OIDC_DOMAINS: ${AGENTECA_OIDC_DOMAINS:-}
+      AGENTECA_SIGN_IN_DAYS: ${AGENTECA_SIGN_IN_DAYS:-7}
+      AGENTECA_LEGAL_URL: ${AGENTECA_LEGAL_URL:-}
+      AGENTECA_PRIVACY_URL: ${AGENTECA_PRIVACY_URL:-}
+      # GitHub App that reads the GitHub repositories: all three, or none.
+      AGENTECA_GITHUB_APP_CLIENT_ID: ${AGENTECA_GITHUB_APP_CLIENT_ID:-}
+      AGENTECA_GITHUB_APP_CLIENT_SECRET: ${AGENTECA_GITHUB_APP_CLIENT_SECRET:-}
+      AGENTECA_GITHUB_APP_KEY_FILE: ${AGENTECA_GITHUB_APP_KEY_FILE:-}
+      AGENTECA_GITHUB_APP_WEB_URL: ${AGENTECA_GITHUB_APP_WEB_URL:-}
+      AGENTECA_GITHUB_APP_API_URL: ${AGENTECA_GITHUB_APP_API_URL:-}
+    volumes:
+      - agenteca-data:/data
+      - ./start-server.sh:/start-server.sh:ro
+      - ./authorities:/authorities:ro
+
+  web:
+    image: agenteca-web:${AGENTECA_VERSION}
+    restart: unless-stopped
+    logging: *logging
+    security_opt: ['no-new-privileges:${AGENTECA_NO_NEW_PRIVILEGES:-true}']
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 768m
+    pids_limit: 256
+    environment:
+      AGENTECA_API_URL: http://server:8080
+      AGENTECA_SITE_URL: ${AGENTECA_ADDRESS}
+      AGENTECA_TRUST_PROXY: '1'
+      AGENTECA_RATE_PER_MINUTE: ${AGENTECA_RATE_PER_MINUTE:-0}
+    depends_on:
+      server:
+        condition: service_healthy
+
+volumes:
+  agenteca-data:
+  caddy-data:
+  caddy-config:

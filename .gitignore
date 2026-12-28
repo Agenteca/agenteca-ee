@@ -2,3 +2,13 @@ node_modules
 dist
 *.tsbuildinfo
 .DS_Store
+# What an installation adds to its folder.
+install/.env
+install/.key-reminder
+install/VERSION
+install/images
+install/backups
+install/certificates/*
+!install/certificates/README.md
+install/authorities/*
+!install/authorities/README.md

@@ -1,0 +1,39 @@
+# The certificate, as chosen by AGENTECA_CERTIFICATE in `.env`.
+(certificate-company) {
+	tls /certificates/site.crt /certificates/site.key
+}
+(certificate-public) {
+}
+(certificate-trial) {
+	tls internal
+}
+
+{$AGENTECA_ADDRESS} {
+	import certificate-{$AGENTECA_CERTIFICATE}
+	encode zstd gzip
+
+	# No form or API call is larger.
+	request_body {
+		max_size 2MB
+	}
+
+	# The API and its health check go to the server; everything else is the web site.
+	@api path /api/* /healthz
+	handle @api {
+		reverse_proxy server:8080
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Cross-Origin-Opener-Policy "same-origin"
+		Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
+		X-Robots-Tag "noindex"
+		-Server
+	}
+}

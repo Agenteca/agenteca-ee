@@ -1,0 +1,1 @@
+Only if your company signs its certificates itself: put here, before `./install.sh`, the certificate of its authority, as a PEM file whose name ends with `.crt`. The server then trusts it for your directory and for your git.
