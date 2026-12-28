@@ -16,7 +16,7 @@ You can also make the archive yourself, on a Linux machine with Docker and acces
 
 ```bash
 for name in core server web ee; do git clone https://github.com/Agenteca/agenteca-$name; done
-./agenteca-ee/tools/pack.sh 1.0.0-rc.1
+./agenteca-ee/tools/pack.sh 1.0.0-rc.2
 ```
 
 ## What is here
@@ -28,9 +28,9 @@ The code of the site and of the server is in their own repositories: this one on
 
 ## What has been tried
 
-From the archive, on one Linux machine: installation, sign-in with Keycloak 26.8 and with another OpenID Connect server, teams that follow the groups of the directory, who sees what, removal of a person, `ahub` and the desktop app, backup, restoration on a new machine, update.
+From the archive, on one Linux machine: installation, sign-in with Keycloak 26.8 and with another OpenID Connect server, teams that follow the groups of the directory, who sees what, removal of a person, `ahub`, the desktop app, the extension for VS Code and the plugin for JetBrains, backup, restoration on a new machine, update from the version before, return to it.
 
-Not tried yet: a real Microsoft Entra ID, Okta or Google Workspace, a real company GitLab or Bitbucket, a certificate from Let's Encrypt, a machine that is not x86-64. If you try one of them, [tell us how it went](https://github.com/Agenteca/agenteca-ee/issues).
+Not tried yet: a real Microsoft Entra ID, Okta or Google Workspace, a real company GitLab or Bitbucket, a certificate from Let's Encrypt, a machine that is not x86-64, computers with Windows or macOS and a certificate signed by the company. If you try one of them, [tell us how it went](https://github.com/Agenteca/agenteca-ee/issues).
 
 ## Checks
 

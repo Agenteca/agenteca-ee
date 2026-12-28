@@ -25,6 +25,7 @@ The first person to sign in who is in the group of administrators finds the site
 | To do                                    | How                                                                     |
 | ---------------------------------------- | ----------------------------------------------------------------------- |
 | Change a setting                         | Edit `.env`, then `./install.sh`                                        |
+| Renew the certificate of the site        | Replace the two files in `certificates/`, then `./install.sh`           |
 | Save the data, every night               | `./backup.sh <folder> [days to keep]`, from cron                        |
 | Save the key of your access to git, once | `./backup.sh --key <file>`, kept elsewhere than the backups             |
 | Put a backup back                        | `./restore.sh <copy.sqlite>`, with the key after it on a new machine    |

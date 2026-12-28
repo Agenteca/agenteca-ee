@@ -5,9 +5,19 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [1.0.0-rc.2] - 2026-12-28
+
+To install over 1.0.0-rc.1: unpack it over the folder, then `./update.sh`.
+
 ### Changed
 
-- A computer is connected to the site with one command, or from the Agenteca app, VS Code or a JetBrains IDE with no terminal. The authority of the company is taken from the certificate store of the computer.
+- A computer is connected to the site with one command, or from the Agenteca app, VS Code or a JetBrains IDE with no terminal. The authority of the company is taken from the certificate store of the computer. The page of each skill shows these steps.
+- When Agenteca does not start, `install.sh` and `update.sh` show the last lines of every container, not only those of the server.
+
+### Fixed
+
+- `install.sh`, `update.sh` and `restore.sh` open the site before they say that it is ready. With a key that was not the one of the certificate, they said so while the site was closed. They also warn when the certificate is not for this address, or ends soon.
+- After the certificate of the site or the authority of the company was replaced, `./install.sh` kept the old one until the next start.
 
 ## [1.0.0-rc.1] - 2026-12-28
 
