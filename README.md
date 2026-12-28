@@ -22,9 +22,9 @@ The code of the site and of the server is in their own repositories: this one on
 
 ## What has been tried
 
-From the archive, on one Linux machine: installation, sign-in through a standard OpenID Connect server, teams that follow the groups of the directory, who sees what, removal of a person, `ahub` and the desktop app, backup, restoration on a new machine, update.
+From the archive, on one Linux machine: installation, sign-in with Keycloak 26.8 and with another OpenID Connect server, teams that follow the groups of the directory, who sees what, removal of a person, `ahub` and the desktop app, backup, restoration on a new machine, update.
 
-Not tried yet: a real Microsoft Entra ID, Okta, Keycloak or Google Workspace, a real company GitLab or Bitbucket, a certificate from Let's Encrypt, a machine that is not x86-64. If you try one of them, [tell us how it went](https://github.com/Agenteca/agenteca-ee/issues).
+Not tried yet: a real Microsoft Entra ID, Okta or Google Workspace, a real company GitLab or Bitbucket, a certificate from Let's Encrypt, a machine that is not x86-64. If you try one of them, [tell us how it went](https://github.com/Agenteca/agenteca-ee/issues).
 
 ## Checks
 

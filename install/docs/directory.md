@@ -6,13 +6,17 @@ Agenteca recognises people with OpenID Connect. Register an application in your 
 - sign-in with the authorization code (Agenteca always adds PKCE);
 - redirect address: `<AGENTECA_ADDRESS>/auth/company/callback`, for example `https://agenteca.your-company.com/auth/company/callback`.
 
-Then copy into `.env` the issuer, the client ID and the client secret. Whoever your directory lets into this application enters the site: limit it there to the right people.
+Then copy into `.env` the issuer, the client ID and the client secret.
+
+**Who comes in**: everyone whom your directory lets into this application. Limit it there to the right people, or name a group in `AGENTECA_OIDC_MEMBER_GROUP`: only its people then come in, with the administrators. Someone who leaves this group is refused at their next sign-in, which also closes what they had open.
 
 Agenteca reads the name, the address and the groups of the person who signs in, at that moment. It does not read the rest of your directory, and never sees a password.
 
 **Groups** serve twice: `AGENTECA_OIDC_ADMIN_GROUP` says who administers, and a team of the site can be a group. The directory has to send them, in the claim `groups` unless `AGENTECA_OIDC_GROUPS_CLAIM` says otherwise. Change someone's groups in the directory: it applies at their next sign-in.
 
-Agenteca has been tried with a standard OpenID Connect server, not yet with these four: take the steps below as a guide, and the documentation of your directory as the reference. Tell us what differs.
+If someone cannot sign in, `docker compose logs server` says why, on the lines `auth.company`.
+
+Agenteca has been tried with Keycloak 26.8, following the steps below. It has not been tried yet with the three others: take their steps as a guide, and the documentation of your directory as the reference. Tell us what differs.
 
 ## Microsoft Entra ID
 
@@ -43,13 +47,19 @@ Agenteca has been tried with a standard OpenID Connect server, not yet with thes
 
 ## Keycloak
 
-| Setting                | Value                           |
-| ---------------------- | ------------------------------- |
-| `AGENTECA_OIDC_ISSUER` | `https://<host>/realms/<realm>` |
+| Setting                      | Value                                                                 |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `AGENTECA_OIDC_ISSUER`       | `https://<host>/realms/<realm>`                                       |
+| `AGENTECA_OIDC_ADMIN_GROUP`  | the group with its path, for example `/it-admins`                     |
+| `AGENTECA_OIDC_MEMBER_GROUP` | the same, for example `/agenteca`: otherwise the whole realm comes in |
 
-1. Clients > Create client, OpenID Connect, **Client authentication** on, « Standard flow » only, with the redirect address.
-2. Client scopes > the one of your client > Add mapper > **Group Membership**: claim name `groups`, « Full group path » **off**, added to the ID token.
-3. For `AGENTECA_OIDC_ADMINS`, the address of the person must be marked as verified.
+1. Clients > Create client: type OpenID Connect, a client ID, for example `agenteca`.
+2. Capability config: **Client authentication** on, **Require PKCE** on with the method S256, and « Standard flow » alone.
+3. Login settings > Valid redirect URIs: the redirect address. Save. The secret is on the tab Credentials.
+4. Tab Client scopes > `agenteca-dedicated` > Configure a new mapper > **Group Membership**: name `groups`, token claim name `groups`. Leave « Full group path » **on**.
+
+- With « Full group path » on, the groups are written with their path (`/it-admins`, `/france/support`): write them so in `.env` and in the teams of the site. With it off, a group of the same name anywhere in the tree would count as this one, and whoever can make a sub-group could name administrators.
+- For `AGENTECA_OIDC_ADMINS`, the address of the person must be marked as verified.
 
 ## Google Workspace
 

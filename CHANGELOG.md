@@ -9,6 +9,9 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 - Installation of the whole site on a machine of a company, with Docker (`install/`): sign-in with its directory, its own certificates, backup, restoration and update. `tools/pack.sh` makes the archive, which installs without access to the Internet.
 
+- `AGENTECA_OIDC_MEMBER_GROUP`: only the people of this group of the directory come in, with the administrators.
+- Guide for Keycloak followed and corrected with Keycloak 26.8: the groups are sent with their path, so that two groups of the same name are never taken for one another.
+
 ### Changed
 
 - The license is now the AGPL-3.0, like the server and the site. No use requires a subscription any more.
