@@ -12,7 +12,7 @@ Agenteca reads the name, the address and the groups of the person who signs in, 
 
 **Groups** serve twice: `AGENTECA_OIDC_ADMIN_GROUP` says who administers, and a team of the site can be a group. The directory has to send them, in the claim `groups` unless `AGENTECA_OIDC_GROUPS_CLAIM` says otherwise. Change someone's groups in the directory: it applies at their next sign-in.
 
-What follows comes from what each directory documents; Agenteca has been tried with a standard OpenID Connect server, not yet with these four. The names of their menus may have changed since this page was written.
+Agenteca has been tried with a standard OpenID Connect server, not yet with these four: take the steps below as a guide, and the documentation of your directory as the reference. Tell us what differs.
 
 ## Microsoft Entra ID
 
