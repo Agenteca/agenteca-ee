@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+### Fixed
+
+- A server or a site that no longer answers, without having stopped, is started again by itself after two to three minutes.
+
 ## [1.0.0-rc.2] - 2026-12-28
 
 To install over 1.0.0-rc.1: unpack it over the folder, then `./update.sh`.

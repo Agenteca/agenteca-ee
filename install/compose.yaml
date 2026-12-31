@@ -91,6 +91,8 @@ services:
   web:
     image: agenteca-web:${AGENTECA_VERSION}
     restart: unless-stopped
+    # Lets the health check of the image stop a site that no longer answers, which starts it again.
+    init: true
     logging: *logging
     security_opt: ['no-new-privileges:${AGENTECA_NO_NEW_PRIVILEGES:-true}']
     cap_drop: [ALL]
