@@ -27,5 +27,6 @@ docker compose exec -T server node -e "
 "
 docker compose exec -T server sh -c 'cat /data/backup.sqlite && rm -f /data/backup.sqlite' > "$file.part"
 mv "$file.part" "$file"
-find "$folder" -name 'agenteca-*.sqlite' -mtime +"$days" -delete
+# In minutes: find counts whole days, and would keep a copy up to two days more than asked.
+find "$folder" -name 'agenteca-*.sqlite' -mmin +$((days * 1440 - 60)) ! -name "${file##*/}" -delete
 say "Saved $file"

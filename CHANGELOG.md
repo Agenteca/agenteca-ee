@@ -5,8 +5,13 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+### Security
+
+- When a page cannot be served, the log of the front server (Caddy) no longer keeps the address of the visitor nor the words of the search.
+
 ### Fixed
 
+- `backup.sh` erases the copies after the number of days asked: they stayed up to two days more.
 - A server or a site that no longer answers, without having stopped, is started again by itself after two to three minutes.
 
 ## [1.0.0-rc.2] - 2026-12-28
