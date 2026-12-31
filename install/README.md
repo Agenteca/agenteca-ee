@@ -33,6 +33,8 @@ The first person to sign in who is in the group of administrators finds the site
 | See what happens                         | `docker compose logs -f server`                                         |
 | Stop, start                              | `docker compose stop`, `docker compose start`                           |
 
+After a restart of the machine, or if a part of Agenteca stops or no longer answers, it starts again by itself, within about three minutes.
+
 ## Someone leaves the company
 
 Close their account in your directory, as you do already. They can no longer sign in, and what was signed in before stops after `AGENTECA_SIGN_IN_DAYS` days at most (7 by default). To close it at once, an administrator removes them on the page « People » of the site.

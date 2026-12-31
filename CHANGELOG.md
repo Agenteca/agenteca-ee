@@ -5,14 +5,27 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [1.0.0-rc.3] - 2026-12-31
+
+To install over 1.0.0-rc.2 or 1.0.0-rc.1: unpack it over the folder, then `./update.sh`.
+
 ### Security
 
+- The site uses newer versions of its libraries (Astro 7, `domutils`, `css-what`), whose earlier versions have known vulnerabilities.
 - When a page cannot be served, the log of the front server (Caddy) no longer keeps the address of the visitor nor the words of the search.
+
+### Added
+
+- The page of a skill, and the page that asks before an installation, say which parts are not installed, such as the automations that start a program of the extension. The workflows of an extension are installed for Claude Code (`ahub` 0.15.0 or later).
 
 ### Fixed
 
-- `backup.sh` erases the copies after the number of days asked: they stayed up to two days more.
 - A server or a site that no longer answers, without having stopped, is started again by itself after two to three minutes.
+- `backup.sh` erases the copies after the number of days asked: they stayed up to two days more.
+
+### Changed
+
+- `update.sh` loads the images of the new version only, not again those of the versions installed before. Their files, in `images/`, can be erased.
 
 ## [1.0.0-rc.2] - 2026-12-28
 

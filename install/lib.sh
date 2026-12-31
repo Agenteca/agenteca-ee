@@ -29,11 +29,11 @@ write_setting() {
 # Loads the images that come with this folder, unless they are already there.
 load_images() {
   docker image inspect "agenteca-server:$1" "agenteca-web:$1" caddy:2 >/dev/null 2>&1 && return
-  for file in images/*.tar.gz; do
-    [ -e "$file" ] || continue
-    say "Loading the images of $file…"
-    gunzip -c "$file" | docker load >/dev/null
-  done
+  # Those of the versions installed before may still be in the folder: only this one is needed.
+  file="images/agenteca-$1.tar.gz"
+  [ -s "$file" ] || stop "$file is missing: take the whole folder again."
+  say "Loading the images of $file…"
+  gunzip -c "$file" | docker load >/dev/null
 }
 
 version_of_folder() {
